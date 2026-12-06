@@ -1,0 +1,189 @@
+/* Betclic Wrapped — feuille du site public. Sobriété avant tout : de gros
+   chiffres, du noir, une seule couleur d'accent. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #0b0d12;
+  color: #f4f5f7;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 13px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  opacity: .6;
+}
+
+.marque { font-weight: 600; }
+
+#contenu {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.carte {
+  border-top: 1px solid rgba(255, 255, 255, .1);
+  padding-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.carte:first-child { border-top: none; padding-top: 0; }
+
+.titre {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  opacity: .55;
+}
+
+.valeur {
+  margin: 0;
+  font-size: clamp(34px, 8.5vw, 64px);
+  font-weight: 700;
+  line-height: 1.02;
+  word-break: break-word;
+}
+
+.valeur.rouge { color: #ff5b6e; }
+
+.lignes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: clamp(14px, 2.2vw, 17px);
+  opacity: .8;
+}
+
+.carte-hero .valeur { font-size: clamp(48px, 14vw, 96px); }
+
+.graphe {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 150px;
+  margin-top: 6px;
+}
+
+.colonne {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+}
+
+.colonne i {
+  display: block;
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  background: #38d190;
+  min-height: 2px;
+}
+
+.colonne i.neg {
+  background: #ff5b6e;
+  border-radius: 0 0 4px 4px;
+  align-self: flex-start;
+}
+
+.colonne span {
+  font-size: 10px;
+  opacity: .45;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.bouton {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, .18);
+  background: #1b1f2a;
+  color: inherit;
+  border-radius: 999px;
+  padding: 11px 20px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.bouton.principal {
+  background: #38d190;
+  border-color: #38d190;
+  color: #082016;
+  font-weight: 600;
+}
+
+.pied {
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+  padding-top: 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  opacity: .55;
+}
+
+.pied code {
+  font-size: 12px;
+  background: rgba(255, 255, 255, .07);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.explication {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.explication ol {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.explication p { margin: 0; }
+
+.sans-script {
+  padding: 24px;
+  font-size: 16px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carte { animation: monter .5s ease both; }
+  @keyframes monter {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+}
